@@ -130,15 +130,22 @@ class _ProductsScreenState extends ConsumerState<ProductsScreen> {
             sliver: SliverGrid(
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
-                crossAxisSpacing: 16,
-                mainAxisSpacing: 20,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
                 childAspectRatio: 0.7,
               ),
               delegate: SliverChildBuilderDelegate(
-                (context, index) => ProductCard(
-                  product: data.items[index],
-                  onPress: () {},
-                ),
+                (context, index) {
+                  final product = data.items[index];
+
+                  return Hero(
+                    tag: product.id,
+                    child: ProductCard(
+                      product: product,
+                      onPress: () {},
+                    ),
+                  );
+                },
                 childCount: data.items.length,
               ),
             ),

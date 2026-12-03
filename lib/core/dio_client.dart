@@ -1,4 +1,8 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
+import 'package:dio/io.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yecontinuity/core/constants.dart';
 
@@ -15,17 +19,17 @@ final dioProvider = Provider<Dio>((ref) {
     ),
   );
 
-  // bypass development backend
-  // if (kDebugMode) {
-  //   (dio.httpClientAdapter as IOHttpClientAdapter).createHttpClient = () {
-  //     final client = HttpClient();
-  //     client.badCertificateCallback =
-  //         (X509Certificate cert, String host, int port) {
-  //           return host == 'localhost'; // restrict to your dev host only
-  //         };
-  //     return client;
-  //   };
-  // }
+  //bypass development backend
+  if (kDebugMode) {
+    (dio.httpClientAdapter as IOHttpClientAdapter).createHttpClient = () {
+      final client = HttpClient();
+      client.badCertificateCallback =
+          (X509Certificate cert, String host, int port) {
+            return host == 'localhost'; // restrict to your dev host only
+          };
+      return client;
+    };
+  }
 
   dio.interceptors.add(
     LogInterceptor(

@@ -53,7 +53,7 @@ class AppPhoto extends StatelessWidget {
       gaplessPlayback: true,
       semanticLabel: semanticLabel,
       excludeFromSemantics: semanticLabel == null,
-      errorBuilder: (_, __, ___) => DecoratedBox(
+      errorBuilder: (_, _, _) => DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,

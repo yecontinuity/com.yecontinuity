@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ErrorView extends StatelessWidget {
-  const ErrorView({required this.error, required this.onRetry});
+  const ErrorView({super.key, required this.error, required this.onRetry});
 
   final Object error;
   final VoidCallback onRetry;

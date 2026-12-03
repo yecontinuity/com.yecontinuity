@@ -45,5 +45,6 @@
   "appearanceTitle": "Aparência",
   "themeSystem": "Sistema",
   "themeLight": "Claro",
-  "themeDark": "Escuro"
+  "themeDark": "Escuro",
+  "skip": "Saltar"
 }

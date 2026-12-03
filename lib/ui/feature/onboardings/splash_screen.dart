@@ -43,7 +43,7 @@ class SplashScreen extends StatelessWidget {
                   ? Duration.zero
                   : const Duration(milliseconds: 1400),
               curve: Curves.linear,
-              builder: (_, t, __) {
+              builder: (_, t, _) {
                 // Logo: 0 → 60% da animação. Loader: 60% → 100%.
                 final logoT = Curves.easeOutCubic.transform(
                   (t / 0.6).clamp(0, 1),
