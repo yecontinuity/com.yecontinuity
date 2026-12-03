@@ -10,9 +10,12 @@ import 'package:yecontinuity/ui/feature/auth/models/auth_state.dart';
 import 'package:yecontinuity/ui/feature/auth/providers/auth_provider.dart';
 import 'package:yecontinuity/ui/feature/auth/register_screen.dart';
 import 'package:yecontinuity/ui/feature/chats/chats_screen.dart';
+import 'package:yecontinuity/ui/feature/explorer/explorer_screen.dart';
+import 'package:yecontinuity/ui/feature/notifications/notification_screen.dart';
 import 'package:yecontinuity/ui/feature/onboardings/onboarding_screen.dart';
 import 'package:yecontinuity/ui/feature/onboardings/splash_screen.dart';
 import 'package:yecontinuity/ui/feature/onboardings/welcome_screen.dart';
+import 'package:yecontinuity/ui/feature/products/product_details_screen.dart';
 import 'package:yecontinuity/ui/feature/products/products_screen.dart';
 import 'package:yecontinuity/ui/feature/products/publish_screen.dart';
 import 'package:yecontinuity/ui/feature/profile/profile_screen.dart';
@@ -21,6 +24,8 @@ import 'package:yecontinuity/ui/feature/settings/settings_screen.dart';
 part 'router.g.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+
+final _publicRoutes = ['/', '/explorer'];
 
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = _RouterRefresh(ref);
@@ -55,6 +60,8 @@ String? _redirect(Ref ref, GoRouterState state) {
   final onboarding = const OnboardingRoute().location;
   final welcome = const WelcomeRoute().location;
 
+  final isPublicRoute = _publicRoutes.contains(location);
+
   // sem sessão.
   final entryLocations = {
     splash,
@@ -77,6 +84,14 @@ String? _redirect(Ref ref, GoRouterState state) {
 
   if (!onboardingDone) {
     return location == onboarding ? null : onboarding;
+  }
+
+  if (isPublicRoute) {
+    return switch (location) {
+      "/" => const ProductRoute().location,
+      "/explorer" => const ExplorerRoute().location,
+      _ => const ProductRoute().location,
+    };
   }
 
   if (location == splash ||
@@ -152,6 +167,25 @@ class SettingsRoute extends GoRouteData with $SettingsRoute {
   Widget build(BuildContext context, GoRouterState state) =>
       const SettingsScreen();
 }
+
+@TypedGoRoute<NotificationsRoute>(path: '/notifications')
+class NotificationsRoute extends GoRouteData with $NotificationsRoute {
+  const NotificationsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const NotificationScreen();
+}
+
+// @TypedGoRoute<ProductDetailsRoute>(path: '/products/:productId')
+// class ProductDetailsRoute extends GoRouteData with $ProductDetailsRoute {
+//   final String productId;
+//   const ProductDetailsRoute(this.productId);
+
+//   @override
+//   Widget build(BuildContext context, GoRouterState state) =>
+//       const ProductDetailsScreen(product: id);
+// }
 
 // Branch order MUST match `appDestinations` in app_shell.dart:
 // Products, Explorer, Add, Chats, Profile.
@@ -237,7 +271,7 @@ class ExplorerRoute extends GoRouteData with $ExplorerRoute {
   // TODO: replace with the real Explorer screen.
   @override
   Widget build(BuildContext context, GoRouterState state) =>
-      const ProductsScreen();
+      const ExplorerScreen();
 }
 
 class AddRoute extends GoRouteData with $AddRoute {

@@ -98,7 +98,9 @@ class AppShell extends StatelessWidget {
   /// Current full location, e.g. `/profile` or `/profile/settings`.
   final String location;
 
-  bool get _showBar => appDestinations.any((d) => d.path == location);
+  bool get _showBar => !appDestinations.any(
+    (d) => d.path != '/' && location.startsWith('${d.path}/'),
+  );
 
   void _onSelected(int index) {
     HapticFeedback.selectionClick();

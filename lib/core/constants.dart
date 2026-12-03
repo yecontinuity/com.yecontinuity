@@ -17,7 +17,7 @@ class AppConstants {
 class ApiConstants {
   ApiConstants._();
 
-  static const String baseUrl = 'https://api.yecontinuity.com';
+  static const String baseUrl = 'https://localhost:7121';
   static const String products = '/api/products';
 
   static const String login = '/auth/login';

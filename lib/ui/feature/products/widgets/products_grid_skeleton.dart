@@ -14,7 +14,7 @@ class const ProductsGridSkeleton({super.key}) extends StatelessWidget {
           childAspectRatio: 0.7,
         ),
         delegate: SliverChildBuilderDelegate(
-          (_, __) => ClipRRect(
+          (_, _) => ClipRRect(
             borderRadius: BorderRadius.circular(12),
             child: const ShimmerBox(),
           ),

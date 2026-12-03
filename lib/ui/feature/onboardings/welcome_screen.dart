@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:yecontinuity/l10n/app_localizations.dart';
 import 'package:yecontinuity/routing/router.dart';
 import 'package:yecontinuity/ui/core/ui/components/app_photo.dart';
 import 'package:yecontinuity/ui/core/ui/widgets/logo_avatar.dart';
@@ -17,6 +18,7 @@ class WelcomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
@@ -74,7 +76,21 @@ class WelcomeScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const LogoAvatar(),
+                          Row(
+                            children: [
+                              const LogoAvatar(),
+                              const Spacer(),
+                              TextButton(
+                                onPressed: () {
+                                  const ProductRoute().push(context);
+                                },
+                                child: Text(
+                                  l10n.skip,
+                                  style: TextStyle(color: _onPhoto),
+                                ),
+                              ),
+                            ],
+                          ),
                           const Spacer(),
                           _FadeSlideIn(
                             child: Column(

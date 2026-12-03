@@ -9,6 +9,7 @@ import 'package:yecontinuity/core/constants.dart';
 import 'package:yecontinuity/core/dio_client.dart';
 import 'package:yecontinuity/ui/feature/auth/models/aut_response.dart';
 import 'package:yecontinuity/ui/feature/auth/models/auth_state.dart';
+import 'package:yecontinuity/ui/feature/auth/models/register_request.dart';
 
 class AuthNotifier extends Notifier<AuthState> {
   static const _userDataKey = 'user_data';
@@ -46,6 +47,18 @@ class AuthNotifier extends Notifier<AuthState> {
 
       await _saveSession(user);
       state = AuthStateAuthenticated(user);
+    } on DioException catch (e) {
+      state = AuthStateError(message: _errorMessage(e));
+    } catch (_) {
+      state = AuthStateError(message: 'An unexpected error occured.');
+    }
+  }
+
+  Future<void> register(RegisterRequest request) async {
+    state = const AuthStateLoading();
+
+    try {
+      final dio = ref.read(dioProvider);
     } on DioException catch (e) {
       state = AuthStateError(message: _errorMessage(e));
     } catch (_) {

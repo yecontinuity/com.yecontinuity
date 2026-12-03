@@ -54,7 +54,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.didChangeDependencies();
 
     for (final s in _steps) {
-      precacheImage(AssetImage(s.image), context, onError: (_, __) {});
+      precacheImage(AssetImage(s.image), context, onError: (_, _) {});
     }
   }
 
@@ -156,8 +156,7 @@ class _Step {
     required this.title,
     required this.body,
     required this.imageLabel,
-    this.imageAlignment = Alignment.center,
-  });
+  }) : imageAlignment = Alignment.center;
 
   final String image;
   final IconData icon;

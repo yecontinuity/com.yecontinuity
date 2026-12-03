@@ -45,7 +45,7 @@ class _AdsSliderState extends ConsumerState<AdsSlider> {
 
     return adsAsync.when(
       loading: () => const AdsPlaceholder(),
-      error: (_, __) => const SizedBox.shrink(),
+      error: (_, _) => const SizedBox.shrink(),
       data: (ads) {
         if (ads.isEmpty) return const SizedBox.shrink();
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -80,7 +80,7 @@ class _AdsSliderState extends ConsumerState<AdsSlider> {
                                     progress == null
                                     ? child
                                     : const ShimmerBox(),
-                                errorBuilder: (_, __, ___) => Container(
+                                errorBuilder: (_, _, _) => Container(
                                   color: Colors.grey.shade200,
                                   child: const Icon(
                                     Icons.broken_image_outlined,

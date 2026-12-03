@@ -17,13 +17,13 @@ class LogoAvatar extends StatelessWidget {
       height: size,
       width: size,
       child: CircleAvatar(
+        backgroundColor: AppTheme.lightTheme.primaryColor,
+        radius: radius,
         child: Image.asset(
           'assets/images/logo.png',
           fit: BoxFit.cover,
           width: size,
         ),
-        backgroundColor: AppTheme.lightTheme.primaryColor,
-        radius: radius,
       ),
     );
   }

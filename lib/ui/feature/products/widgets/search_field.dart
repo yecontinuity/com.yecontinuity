@@ -44,6 +44,8 @@ class _SearchFieldState extends ConsumerState<SearchField> {
       borderSide: BorderSide.none,
     );
 
+    final colors = Theme.of(context).colorScheme;
+
     return TextField(
       controller: _controller,
       onChanged: _onChanged,
@@ -61,7 +63,10 @@ class _SearchFieldState extends ConsumerState<SearchField> {
         border: border,
         enabledBorder: border,
         focusedBorder: border,
-        prefixIcon: const Icon(Icons.search),
+        prefixIcon: Icon(
+          Icons.search,
+          color: colors.primary,
+        ),
         suffixIcon: _controller.text.isEmpty
             ? null
             : IconButton(icon: const Icon(Icons.close), onPressed: _clear),
