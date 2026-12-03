@@ -17,7 +17,7 @@ class AppConstants {
 class ApiConstants {
   ApiConstants._();
 
-  static const String baseUrl = 'https://localhost:7121';
+  static const String baseUrl = 'https://10.0.2.2:7121';
   static const String products = '/api/products';
   static const String chats = '/api/chats';
   static const String chatHub = '/chathub';

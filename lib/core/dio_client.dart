@@ -25,7 +25,7 @@ final dioProvider = Provider<Dio>((ref) {
       final client = HttpClient();
       client.badCertificateCallback =
           (X509Certificate cert, String host, int port) {
-            return host == 'localhost'; // restrict to your dev host only
+            return host == '10.0.2.2'; // restrict to your dev host only
           };
       return client;
     };
