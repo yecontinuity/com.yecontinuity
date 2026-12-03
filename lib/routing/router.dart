@@ -9,6 +9,7 @@ import 'package:yecontinuity/ui/feature/auth/login_screen.dart';
 import 'package:yecontinuity/ui/feature/auth/models/auth_state.dart';
 import 'package:yecontinuity/ui/feature/auth/providers/auth_provider.dart';
 import 'package:yecontinuity/ui/feature/auth/register_screen.dart';
+import 'package:yecontinuity/ui/feature/chats/chat_detail_screen.dart';
 import 'package:yecontinuity/ui/feature/chats/chats_screen.dart';
 import 'package:yecontinuity/ui/feature/explorer/explorer_screen.dart';
 import 'package:yecontinuity/ui/feature/notifications/notification_screen.dart';
@@ -208,7 +209,12 @@ class NotificationsRoute extends GoRouteData with $NotificationsRoute {
     ),
     TypedStatefulShellBranch<ChatsBranch>(
       routes: <TypedRoute<RouteData>>[
-        TypedGoRoute<ChatsRoute>(path: '/chats'),
+        TypedGoRoute<ChatsRoute>(
+          path: '/chats',
+          routes: <TypedRoute<RouteData>>[
+            TypedGoRoute<ChatDetailRoute>(path: ':id'),
+          ],
+        ),
       ],
     ),
     TypedStatefulShellBranch<ProfileBranch>(
@@ -287,6 +293,20 @@ class ChatsRoute extends GoRouteData with $ChatsRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) => ChatsScreen();
+}
+
+/// Detalhe do chat: /chats/{id}?name=...
+class ChatDetailRoute extends GoRouteData with $ChatDetailRoute {
+  const ChatDetailRoute({required this.id, this.name});
+
+  final String id;
+
+  /// Nome da outra pessoa, para o topo não ficar vazio enquanto carrega.
+  final String? name;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      ChatDetailScreen(conversationId: id, initialName: name);
 }
 
 class ProfileRoute extends GoRouteData with $ProfileRoute {

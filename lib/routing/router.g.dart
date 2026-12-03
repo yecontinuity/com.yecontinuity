@@ -210,6 +210,13 @@ RouteBase get $appShellRoute => StatefulShellRouteData.$route(
           path: '/chats',
           hasOverriddenOnExit: false,
           factory: $ChatsRoute._fromState,
+          routes: [
+            GoRouteData.$route(
+              path: ':id',
+              hasOverriddenOnExit: false,
+              factory: $ChatDetailRoute._fromState,
+            ),
+          ],
         ),
       ],
     ),
@@ -301,6 +308,34 @@ mixin $ChatsRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/chats');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $ChatDetailRoute on GoRouteData {
+  static ChatDetailRoute _fromState(GoRouterState state) => ChatDetailRoute(
+    id: state.pathParameters['id']!,
+    name: state.uri.queryParameters['name'],
+  );
+
+  ChatDetailRoute get _self => this as ChatDetailRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/chats/${Uri.encodeComponent(_self.id)}',
+    queryParams: {if (_self.name != null) 'name': _self.name},
+  );
 
   @override
   void go(BuildContext context) => context.go(location);
