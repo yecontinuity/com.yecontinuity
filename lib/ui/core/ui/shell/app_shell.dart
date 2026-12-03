@@ -2,8 +2,10 @@
 import 'package:cupertino_native_better/cupertino_native_better.dart'
     show CNSymbol, CNTabBar, CNTabBarItem;
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:yecontinuity/ui/feature/chats/providers/chat_hub_provider.dart';
 
 // ===========================================================================
 // DESTINATIONS (order MUST match the StatefulShellBranches in router.dart:
@@ -86,7 +88,7 @@ const appDestinations = <AppDestination>[
 /// The bar is only visible on the root page of each tab. On detail pages
 /// (e.g. Settings) it slides away but stays mounted, so the native iOS bar is
 /// not destroyed and recreated, which is what made the return so slow.
-class AppShell extends StatelessWidget {
+class AppShell extends ConsumerWidget {
   const AppShell({
     super.key,
     required this.navigationShell,
@@ -112,7 +114,11 @@ class AppShell extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Mantém a ligação SignalR dos chats aberta enquanto há sessão,
+    // para a lista e o detalhe atualizarem em tempo real.
+    ref.watch(chatHubProvider);
+
     final isIOS = Theme.of(context).platform == TargetPlatform.iOS;
     final hidden = !_showBar;
 

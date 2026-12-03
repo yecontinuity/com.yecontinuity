@@ -19,6 +19,14 @@ class ApiConstants {
 
   static const String baseUrl = 'https://localhost:7121';
   static const String products = '/api/products';
+  static const String chats = '/api/chats';
+  static const String chatHub = '/chathub';
+  static const String usersMe = '/api/users/me';
+
+  static String chatMessages(String chatId) => '/api/chats/$chatId/messages';
+  static String chatRead(String chatId) => '/api/chats/$chatId/read';
+  static String chatMessageRead(String messageId, String chatId) =>
+      '/api/chats/$messageId/messageread/$chatId';
 
   static const String login = '/auth/login';
 
