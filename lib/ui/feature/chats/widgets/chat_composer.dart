@@ -1,9 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
-/// Caixa de texto + botão de enviar, no fundo do detalhe.
+/// Caixa de texto em forma de pílula + botão redondo de enviar.
 ///
-/// Como na web, o Enter faz mudança de linha (no telemóvel); envia-se
-/// pelo botão.
+/// Como na web, o Enter faz mudança de linha; envia-se pelo botão.
 class ChatComposer extends StatefulWidget {
   const ChatComposer({super.key, required this.onSend, required this.enabled});
 
@@ -53,24 +54,16 @@ class _ChatComposerState extends State<ChatComposer> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     const border = OutlineInputBorder(
-      borderRadius: BorderRadius.all(Radius.circular(22)),
+      borderRadius: BorderRadius.all(Radius.circular(26)),
       borderSide: BorderSide.none,
     );
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surface,
-        border: Border(
-          top: BorderSide(
-            color: colors.outlineVariant.withValues(alpha: 0.6),
-            width: 0.5,
-          ),
-        ),
-      ),
+    return ColoredBox(
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
@@ -82,17 +75,18 @@ class _ChatComposerState extends State<ChatComposer> {
                   keyboardType: TextInputType.multiline,
                   textCapitalization: TextCapitalization.sentences,
                   onChanged: (_) => setState(() {}),
+                  style: const TextStyle(fontSize: 15),
                   decoration: InputDecoration(
                     filled: true,
-                    fillColor: const Color(0xFF979797).withValues(alpha: 0.1),
+                    fillColor: colors.surfaceContainerHigh,
                     hintText: widget.enabled
                         ? 'Escreve uma mensagem…'
                         : 'A ligar…',
-                    hintStyle: const TextStyle(color: Color(0xFF757575)),
+                    hintStyle: TextStyle(color: colors.onSurfaceVariant),
                     isDense: true,
                     contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 12,
+                      horizontal: 20,
+                      vertical: 15,
                     ),
                     border: border,
                     enabledBorder: border,
@@ -100,27 +94,75 @@ class _ChatComposerState extends State<ChatComposer> {
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
-              IconButton.filled(
-                onPressed: _canSend ? _send : null,
-                tooltip: 'Enviar',
-                style: IconButton.styleFrom(
-                  backgroundColor: colors.primary,
-                  foregroundColor: colors.onPrimary,
-                  disabledBackgroundColor: colors.surfaceContainerHighest,
-                  disabledForegroundColor: colors.onSurfaceVariant,
-                ),
-                icon: _sending
-                    ? SizedBox.square(
-                        dimension: 20,
-                        child: CircularProgressIndicator.adaptive(
-                          strokeWidth: 2,
-                          valueColor: AlwaysStoppedAnimation(colors.onPrimary),
-                        ),
-                      )
-                    : const Icon(Icons.send_rounded),
+              const SizedBox(width: 10),
+              _SendButton(
+                enabled: _canSend,
+                sending: _sending,
+                onPressed: _send,
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SendButton extends StatelessWidget {
+  const _SendButton({
+    required this.enabled,
+    required this.sending,
+    required this.onPressed,
+  });
+
+  final bool enabled;
+  final bool sending;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      width: 50,
+      height: 50,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: enabled ? colors.primary : colors.surfaceContainerHighest,
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        shape: const CircleBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: enabled ? onPressed : null,
+          child: Center(
+            child: sending
+                ? SizedBox.square(
+                    dimension: 20,
+                    child: CircularProgressIndicator.adaptive(
+                      strokeWidth: 2,
+                      valueColor: AlwaysStoppedAnimation(colors.onPrimary),
+                    ),
+                  )
+                // Avião de papel inclinado para cima (45°), como nas
+                // referências. O ligeiro deslocamento compensa a inclinação
+                // para o ícone parecer centrado no círculo.
+                : Transform.translate(
+                    offset: const Offset(2, -1),
+                    child: Transform.rotate(
+                      angle: -math.pi / 4,
+                      child: Icon(
+                        Icons.send_rounded,
+                        size: 22,
+                        semanticLabel: 'Enviar',
+                        color: enabled
+                            ? colors.onPrimary
+                            : colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
           ),
         ),
       ),
