@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yecontinuity/domain/chats/chat_message.dart';
+import 'package:yecontinuity/ui/feature/auth/models/auth_state.dart';
 import 'package:yecontinuity/ui/feature/auth/providers/auth_provider.dart';
 import 'package:yecontinuity/ui/feature/chats/providers/chat_detail_provider.dart';
 import 'package:yecontinuity/ui/feature/chats/providers/chat_hub_provider.dart';
@@ -78,60 +79,23 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen> {
     final detailAsync = ref.watch(provider);
     final connected = ref.watch(chatHubConnectedProvider).value ?? false;
     final myUserId = ref.watch(myUserIdProvider);
+    final auth = ref.watch(authProvider);
+    final myName = auth is AuthStateAuthenticated ? auth.user.fullName : '';
 
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final name = detailAsync.value?.chatWith.name ?? widget.initialName ?? '';
 
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: false,
-        titleSpacing: 0,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        surfaceTintColor: Colors.transparent,
-        backgroundColor: theme.scaffoldBackgroundColor,
-        shape: Border(
-          bottom: BorderSide(
-            color: colors.outlineVariant.withValues(alpha: 0.6),
-            width: 0.5,
-          ),
-        ),
-        title: Row(
-          children: [
-            ChatAvatar(name: name, size: 38),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  if (!connected)
-                    Text(
-                      'A ligar…',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: colors.onSurfaceVariant,
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
+      appBar: _ChatAppBar(name: name, connected: connected),
       body: Column(
         children: [
-          Expanded(child: _buildMessages(detailAsync, myUserId)),
+          Expanded(
+            child: _buildMessages(
+              detailAsync,
+              myUserId: myUserId,
+              myName: myName,
+              otherName: name,
+            ),
+          ),
           ChatComposer(
             enabled: connected && detailAsync.hasValue,
             onSend: (text) => ref.read(provider.notifier).send(text),
@@ -141,7 +105,12 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen> {
     );
   }
 
-  Widget _buildMessages(AsyncValue<ChatDetailState> async, String? myUserId) {
+  Widget _buildMessages(
+    AsyncValue<ChatDetailState> async, {
+    required String? myUserId,
+    required String myName,
+    required String otherName,
+  }) {
     return async.when(
       skipLoadingOnReload: true,
       loading: () => const ChatMessagesSkeleton(),
@@ -159,14 +128,7 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen> {
         final messages = data.messages;
 
         if (messages.isEmpty) {
-          return Center(
-            child: Text(
-              'Ainda não há mensagens. Diz olá! 👋',
-              style: TextStyle(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-            ),
-          );
+          return _EmptyConversation(name: otherName);
         }
 
         // Se as mensagens não enchem o ecrã, não há scroll para pedir
@@ -179,7 +141,7 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen> {
           controller: _scrollController,
           reverse: true,
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
           itemCount: messages.length + (showTopIndicator ? 1 : 0),
           itemBuilder: (context, index) {
             if (index == messages.length) {
@@ -197,13 +159,26 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen> {
             final previous = i > 0 ? messages[i - 1] : null;
             final next = i < messages.length - 1 ? messages[i + 1] : null;
 
-            return MessageBubble(
-              key: ValueKey(message.id),
+            final day = dayLabelOf(message.sentAt);
+            final newDay =
+                previous == null || dayLabelOf(previous.sentAt) != day;
+            final isOwn = message.senderId == myUserId;
+
+            final bubble = MessageBubble(
               message: message,
-              isOwn: message.senderId == myUserId,
-              isFirstInGroup: !_sameSender(previous, message),
-              showTime:
-                  !_sameSender(next, message) || next!.sentAt != message.sentAt,
+              isOwn: isOwn,
+              senderName: isOwn ? myName : otherName,
+              isFirstInGroup: newDay || !_sameGroup(previous, message),
+              isLastInGroup: !_sameGroup(message, next),
+            );
+
+            return Column(
+              key: ValueKey(message.id),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (newDay && day.isNotEmpty) DaySeparator(label: day),
+                bubble,
+              ],
             );
           },
         );
@@ -211,8 +186,157 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen> {
     );
   }
 
-  bool _sameSender(ChatMessage? a, ChatMessage b) =>
-      a != null && a.senderId == b.senderId;
+  /// Mesmo remetente e mesmo dia = mesmo grupo.
+  bool _sameGroup(ChatMessage? a, ChatMessage? b) =>
+      a != null &&
+      b != null &&
+      a.senderId == b.senderId &&
+      dayLabelOf(a.sentAt) == dayLabelOf(b.sentAt);
+}
+
+// ===========================================================================
+// Topo: voltar · nome + estado · iniciais
+// ===========================================================================
+
+class _ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
+  const _ChatAppBar({required this.name, required this.connected});
+
+  final String name;
+  final bool connected;
+
+  @override
+  Size get preferredSize => const Size.fromHeight(68);
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return AppBar(
+      toolbarHeight: 68,
+      centerTitle: true,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      surfaceTintColor: Colors.transparent,
+      backgroundColor: theme.scaffoldBackgroundColor,
+      leadingWidth: 64,
+      leading: Center(
+        child: _CircleButton(
+          icon: Icons.adaptive.arrow_back,
+          tooltip: 'Voltar',
+          onTap: () => Navigator.of(context).maybePop(),
+        ),
+      ),
+      title: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+          ),
+          if (!connected) ...[
+            const SizedBox(height: 2),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 7,
+                  height: 7,
+                  decoration: BoxDecoration(
+                    color: colors.outline,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  'A ligar…',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+      actions: [
+        Padding(
+          padding: const EdgeInsets.only(right: 16),
+          child: ChatAvatar(name: name, size: 40),
+        ),
+      ],
+    );
+  }
+}
+
+class _CircleButton extends StatelessWidget {
+  const _CircleButton({
+    required this.icon,
+    required this.tooltip,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
+    return Material(
+      color: colors.surfaceContainerHigh,
+      shape: const CircleBorder(),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Tooltip(
+          message: tooltip,
+          child: SizedBox.square(
+            dimension: 40,
+            child: Icon(icon, size: 20, color: colors.onSurface),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ===========================================================================
+// Estados auxiliares
+// ===========================================================================
+
+class _EmptyConversation extends StatelessWidget {
+  const _EmptyConversation({required this.name});
+
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ChatAvatar(name: name, size: 72),
+          const SizedBox(height: 16),
+          Text(
+            name,
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Ainda não há mensagens. Diz olá! 👋',
+            style: TextStyle(color: colors.onSurfaceVariant),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _TopIndicator extends StatelessWidget {
