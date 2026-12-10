@@ -13,6 +13,7 @@ List<RouteBase> get $appRoutes => [
   $loginRoute,
   $registerRoute,
   $notificationsRoute,
+  $productDetailsRoute,
   $appShellRoute,
 ];
 
@@ -159,6 +160,37 @@ mixin $NotificationsRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/notifications');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $productDetailsRoute => GoRouteData.$route(
+  path: '/products/:productId',
+  hasOverriddenOnExit: false,
+  factory: $ProductDetailsRoute._fromState,
+);
+
+mixin $ProductDetailsRoute on GoRouteData {
+  static ProductDetailsRoute _fromState(GoRouterState state) =>
+      ProductDetailsRoute(productId: state.pathParameters['productId']!);
+
+  ProductDetailsRoute get _self => this as ProductDetailsRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/products/${Uri.encodeComponent(_self.productId)}',
+  );
 
   @override
   void go(BuildContext context) => context.go(location);
