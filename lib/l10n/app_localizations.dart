@@ -250,6 +250,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Skip'**
   String get skip;
+
+  /// No description provided for @publishTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Donate an item'**
+  String get publishTitle;
+
+  /// No description provided for @publishClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get publishClear;
+
+  /// No description provided for @publishPhotosLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get publishPhotosLabel;
+
+  /// No description provided for @publishPhotosHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add up to {max} photos. The first one is the cover.'**
+  String publishPhotosHint(int max);
+
+  /// No description provided for @publishCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get publishCover;
+
+  /// No description provided for @publishAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get publishAddPhoto;
+
+  /// No description provided for @publishFromCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get publishFromCamera;
+
+  /// No description provided for @publishFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get publishFromGallery;
+
+  /// No description provided for @publishRemovePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get publishRemovePhoto;
+
+  /// No description provided for @publishProcessingPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing photos…'**
+  String get publishProcessingPhotos;
+
+  /// No description provided for @publishNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get publishNameLabel;
+
+  /// No description provided for @publishNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. Wooden chair'**
+  String get publishNameHint;
+
+  /// No description provided for @publishDescriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get publishDescriptionLabel;
+
+  /// No description provided for @publishDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition, size and other useful details'**
+  String get publishDescriptionHint;
+
+  /// No description provided for @publishCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get publishCategoryLabel;
+
+  /// No description provided for @publishLocationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get publishLocationLabel;
+
+  /// No description provided for @publishLocationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the city'**
+  String get publishLocationHint;
+
+  /// No description provided for @publishLocationSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search city'**
+  String get publishLocationSearch;
+
+  /// No description provided for @publishLocationEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No city found'**
+  String get publishLocationEmpty;
+
+  /// No description provided for @publishSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Donate'**
+  String get publishSubmit;
+
+  /// No description provided for @publishRequiredField.
+  ///
+  /// In en, this message translates to:
+  /// **'Required field'**
+  String get publishRequiredField;
+
+  /// No description provided for @publishPhotosRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one photo'**
+  String get publishPhotosRequired;
+
+  /// No description provided for @publishPhotosLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add up to {max} photos.'**
+  String publishPhotosLimit(int max);
+
+  /// No description provided for @publishPhotoTypeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Some photos are not in a supported format.'**
+  String get publishPhotoTypeError;
+
+  /// No description provided for @publishPhotoSizeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Some photos are larger than 10 MB.'**
+  String get publishPhotoSizeError;
+
+  /// No description provided for @publishPhotoReadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Some photos could not be used.'**
+  String get publishPhotoReadError;
+
+  /// No description provided for @publishPickerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the camera or gallery.'**
+  String get publishPickerError;
+
+  /// No description provided for @publishLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the data.'**
+  String get publishLoadError;
+
+  /// No description provided for @publishRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get publishRetry;
+
+  /// No description provided for @publishSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Product created'**
+  String get publishSuccess;
+
+  /// No description provided for @publishErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not publish. Please try again.'**
+  String get publishErrorGeneric;
+
+  /// No description provided for @publishErrorInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Some details are not valid. Please review the form.'**
+  String get publishErrorInvalid;
+
+  /// No description provided for @publishErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check your internet and try again.'**
+  String get publishErrorNetwork;
+
+  /// No description provided for @publishClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the form?'**
+  String get publishClearTitle;
+
+  /// No description provided for @publishClearMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The photos and text you added will be lost.'**
+  String get publishClearMessage;
+
+  /// No description provided for @publishCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get publishCancel;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

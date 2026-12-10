@@ -46,5 +46,55 @@
   "themeSystem": "Sistema",
   "themeLight": "Claro",
   "themeDark": "Escuro",
-  "skip": "Saltar"
+  "skip": "Saltar",
+  "publishTitle": "Doar um artigo",
+  "publishClear": "Limpar",
+  "publishPhotosLabel": "Fotos",
+  "publishPhotosHint": "Adiciona até {max} fotos. A primeira é a capa.",
+  "@publishPhotosHint": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "publishCover": "Capa",
+  "publishAddPhoto": "Adicionar",
+  "publishFromCamera": "Tirar foto",
+  "publishFromGallery": "Escolher da galeria",
+  "publishRemovePhoto": "Remover foto",
+  "publishProcessingPhotos": "A preparar as fotos…",
+  "publishNameLabel": "Título",
+  "publishNameHint": "Ex.: Cadeira de madeira",
+  "publishDescriptionLabel": "Descrição",
+  "publishDescriptionHint": "Estado, medidas e outros detalhes úteis",
+  "publishCategoryLabel": "Categoria",
+  "publishLocationLabel": "Localização",
+  "publishLocationHint": "Escolhe a cidade",
+  "publishLocationSearch": "Pesquisar cidade",
+  "publishLocationEmpty": "Nenhuma cidade encontrada",
+  "publishSubmit": "Doar",
+  "publishRequiredField": "Campo obrigatório",
+  "publishPhotosRequired": "Adiciona pelo menos uma foto",
+  "publishPhotosLimit": "Podes adicionar no máximo {max} fotos.",
+  "@publishPhotosLimit": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "publishPhotoTypeError": "Algumas fotos não estão num formato suportado.",
+  "publishPhotoSizeError": "Algumas fotos têm mais de 10 MB.",
+  "publishPhotoReadError": "Não foi possível usar algumas fotos.",
+  "publishPickerError": "Não foi possível abrir a câmara ou a galeria.",
+  "publishLoadError": "Não foi possível carregar os dados.",
+  "publishRetry": "Tentar novamente",
+  "publishSuccess": "Produto criado",
+  "publishErrorGeneric": "Não foi possível publicar. Tenta novamente.",
+  "publishErrorInvalid": "Alguns dados não são válidos. Revê o formulário.",
+  "publishErrorNetwork": "Sem ligação. Verifica a internet e tenta novamente.",
+  "publishClearTitle": "Limpar o formulário?",
+  "publishClearMessage": "Vais perder as fotos e o texto que adicionaste.",
+  "publishCancel": "Cancelar"
 }
