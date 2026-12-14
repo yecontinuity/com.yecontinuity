@@ -32,8 +32,31 @@ class ChatHub {
 
   bool get isConnected => _isConnected;
 
+  /// Esperas entre tentativas quando a ligação falha ou cai de vez.
+  static const _retryDelays = [
+    Duration(seconds: 5),
+    Duration(seconds: 10),
+    Duration(seconds: 30),
+    Duration(seconds: 60),
+  ];
+
+  int _retryAttempt = 0;
+  bool _connecting = false;
+
   Future<void> connect() async {
-    if (_disposed) return;
+    if (_disposed || _connecting) return;
+    _connecting = true;
+    _retryTimer?.cancel();
+    _retryTimer = null;
+
+    // Liga sempre com uma ligação nova; a antiga (se existir) já fechou.
+    final old = _connection;
+    _connection = null;
+    if (old != null) {
+      try {
+        await old.stop();
+      } catch (_) {}
+    }
 
     final connection = HubConnectionBuilder()
         .withUrl(
@@ -49,21 +72,42 @@ class ChatHub {
 
     connection.on('ReceiveMessage', _onReceiveMessage);
     connection.onreconnecting(({error}) => _setConnected(false));
-    connection.onreconnected(({connectionId}) => _setConnected(true));
-    connection.onclose(({error}) => _setConnected(false));
+    connection.onreconnected(({connectionId}) {
+      _retryAttempt = 0;
+      _setConnected(true);
+    });
+    connection.onclose(({error}) {
+      // Ignora o fecho de ligações antigas ou do logout.
+      if (_disposed || !identical(_connection, connection)) return;
+      _setConnected(false);
+      // O reconnect automático desiste ao fim de ~40 s. Daqui para a frente
+      // tenta a app, com esperas cada vez maiores, enquanto houver sessão.
+      _scheduleRetry();
+    });
 
     try {
       await connection.start();
+      _retryAttempt = 0;
       _setConnected(true);
     } catch (e) {
       debugPrint('[ChatHub] Falha ao ligar: $e');
       _setConnected(false);
       // O reconnect automático só atua depois da 1.ª ligação.
-      // Se falhar logo ao início, tenta outra vez daqui a 5 s (como na web).
-      _retryTimer = Timer(const Duration(seconds: 5), () {
-        if (!_disposed) unawaited(connect());
-      });
+      _scheduleRetry();
+    } finally {
+      _connecting = false;
     }
+  }
+
+  void _scheduleRetry() {
+    if (_disposed || (_retryTimer?.isActive ?? false)) return;
+    final index = _retryAttempt < _retryDelays.length
+        ? _retryAttempt
+        : _retryDelays.length - 1;
+    _retryAttempt++;
+    _retryTimer = Timer(_retryDelays[index], () {
+      if (!_disposed) unawaited(connect());
+    });
   }
 
   void _onReceiveMessage(List<Object?>? arguments) {
