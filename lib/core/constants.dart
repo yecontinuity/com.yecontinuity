@@ -20,6 +20,9 @@ class ApiConstants {
   static const String baseUrl =
       'https://10.0.2.2:7121'; //'https://api.yecontinuity.com';;
   static const String products = '/api/products';
+  static const String createProduct = '/api/Products';
+  static const String categories = '/api/Categories';
+  static const String locations = '/api/Locations';
   static const String chats = '/api/chats';
   static const String chatHub = '/chathub';
   static const String usersMe = '/api/users/me';

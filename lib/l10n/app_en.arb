@@ -46,5 +46,55 @@
   "themeSystem": "System",
   "themeLight": "Light",
   "themeDark": "Dark",
-  "skip": "Skip"
+  "skip": "Skip",
+  "publishTitle": "Donate an item",
+  "publishClear": "Clear",
+  "publishPhotosLabel": "Photos",
+  "publishPhotosHint": "Add up to {max} photos. The first one is the cover.",
+  "@publishPhotosHint": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "publishCover": "Cover",
+  "publishAddPhoto": "Add",
+  "publishFromCamera": "Take a photo",
+  "publishFromGallery": "Choose from gallery",
+  "publishRemovePhoto": "Remove photo",
+  "publishProcessingPhotos": "Preparing photos…",
+  "publishNameLabel": "Title",
+  "publishNameHint": "E.g. Wooden chair",
+  "publishDescriptionLabel": "Description",
+  "publishDescriptionHint": "Condition, size and other useful details",
+  "publishCategoryLabel": "Category",
+  "publishLocationLabel": "Location",
+  "publishLocationHint": "Choose the city",
+  "publishLocationSearch": "Search city",
+  "publishLocationEmpty": "No city found",
+  "publishSubmit": "Donate",
+  "publishRequiredField": "Required field",
+  "publishPhotosRequired": "Add at least one photo",
+  "publishPhotosLimit": "You can add up to {max} photos.",
+  "@publishPhotosLimit": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "publishPhotoTypeError": "Some photos are not in a supported format.",
+  "publishPhotoSizeError": "Some photos are larger than 10 MB.",
+  "publishPhotoReadError": "Some photos could not be used.",
+  "publishPickerError": "Could not open the camera or gallery.",
+  "publishLoadError": "Could not load the data.",
+  "publishRetry": "Try again",
+  "publishSuccess": "Product created",
+  "publishErrorGeneric": "Could not publish. Please try again.",
+  "publishErrorInvalid": "Some details are not valid. Please review the form.",
+  "publishErrorNetwork": "No connection. Check your internet and try again.",
+  "publishClearTitle": "Clear the form?",
+  "publishClearMessage": "The photos and text you added will be lost.",
+  "publishCancel": "Cancel"
 }

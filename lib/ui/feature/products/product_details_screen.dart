@@ -1,16 +1,18 @@
-import 'package:flutter/widgets.dart';
-import 'package:yecontinuity/domain/produts/product.dart';
+import 'package:material_ui/material_ui.dart';
 
-// class ProductDetailsScreen extends StatelessWidget {
-//   const new({super.key, required this.productId});
+/// TODO(temporário): ecrã provisório para confirmar a navegação depois de
+/// publicar um artigo. Substituir pelo detalhe real
+/// (`GET /api/products/{id}`).
+class ProductDetailsScreen extends StatelessWidget {
+  const ProductDetailsScreen({super.key, required this.productId});
 
-//   final String productId;
+  final String productId;
 
-//   @override
-//   Widget build(BuildContext context) {
-//     // fetch product details: productId
-//     final Product product;
-
-//     // return Hero(tag: productId, child: Image.network(product.thumbnail ?? ''));
-//   }
-// }
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(),
+      body: const Center(child: Text('Detalhe do produto')),
+    );
+  }
+}

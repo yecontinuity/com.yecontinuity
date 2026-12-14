@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yecontinuity/core/constants.dart';
 
@@ -18,14 +19,20 @@ final dioProvider = Provider<Dio>((ref) {
   // O bypass do certificado de desenvolvimento está em
   // core/dev_http_overrides.dart (ativado no main.dart, só em debug).
 
-  dio.interceptors.add(
-    LogInterceptor(
-      request: true,
-      requestBody: true,
-      responseBody: true,
-      error: true,
-    ),
-  );
+  // Logs só em debug. Os cabeçalhos não são registados para o token
+  // (Authorization) nunca aparecer na consola.
+  if (kDebugMode) {
+    dio.interceptors.add(
+      LogInterceptor(
+        request: true,
+        requestHeader: false,
+        requestBody: true,
+        responseHeader: false,
+        responseBody: true,
+        error: true,
+      ),
+    );
+  }
 
   return dio;
 });

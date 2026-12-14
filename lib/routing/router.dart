@@ -178,15 +178,15 @@ class NotificationsRoute extends GoRouteData with $NotificationsRoute {
       const NotificationScreen();
 }
 
-// @TypedGoRoute<ProductDetailsRoute>(path: '/products/:productId')
-// class ProductDetailsRoute extends GoRouteData with $ProductDetailsRoute {
-//   final String productId;
-//   const ProductDetailsRoute(this.productId);
+@TypedGoRoute<ProductDetailsRoute>(path: '/products/:productId')
+class ProductDetailsRoute extends GoRouteData with $ProductDetailsRoute {
+  final String productId;
+  const ProductDetailsRoute({required this.productId});
 
-//   @override
-//   Widget build(BuildContext context, GoRouterState state) =>
-//       const ProductDetailsScreen(product: id);
-// }
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      ProductDetailsScreen(productId: productId);
+}
 
 // Branch order MUST match `appDestinations` in app_shell.dart:
 // Products, Explorer, Add, Chats, Profile.
